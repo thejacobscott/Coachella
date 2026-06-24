@@ -1,0 +1,17 @@
+{
+  "name": "Oasis — Coachella Planning Hub",
+  "short_name": "Oasis",
+  "description": "Plan Coachella with your group.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#100d20",
+  "theme_color": "#1b1733",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
