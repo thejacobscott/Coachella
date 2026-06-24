@@ -35,6 +35,7 @@ export default function GroupPage() {
   const updateGroup = useStore((s) => s.updateGroup);
   const regenerateJoinCode = useStore((s) => s.regenerateJoinCode);
   const updateConstraints = useStore((s) => s.updateConstraints);
+  const resetDemo = useStore((s) => s.resetDemo);
 
   const [copied, setCopied] = useState(false);
   const [name, setName] = useState(group.name);
@@ -196,6 +197,34 @@ export default function GroupPage() {
               checked={constraints.allow_split}
               onChange={(v) => updateConstraints({ allow_split: v })}
             />
+          </div>
+        </Card>
+
+        {/* Demo controls */}
+        <Card className="lg:col-span-3 border-white/5 bg-white/[0.02]">
+          <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
+            <div>
+              <h3 className="font-display text-base font-semibold">Demo data</h3>
+              <p className="text-xs text-sand-300/70">
+                This local demo persists in your browser. Reset to restore the
+                seeded “Coachella 2027 — Weekend 2” group and all sample data.
+              </p>
+            </div>
+            <Button
+              variant="subtle"
+              onClick={() => {
+                if (
+                  confirm(
+                    "Reset all local demo data to the seeded defaults? This clears your local changes."
+                  )
+                ) {
+                  resetDemo();
+                  setName("Coachella 2027 — Weekend 2");
+                }
+              }}
+            >
+              <RefreshCw size={14} /> Reset demo data
+            </Button>
           </div>
         </Card>
       </div>
